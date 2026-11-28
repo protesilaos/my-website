@@ -3,6 +3,10 @@ title: "Political notes on the Acts of the Apostles"
 excerpt: "Political commentary on the Acts of the Apostles from the New Testament."
 ---
 
+**UPDATE 2026-11-28 23:18 +0200:** Also read [On intermediate findings (notes on the Quran)](https://protesilaos.com/books/2026-11-28-intermediate-findings-notes-quran/) (2026-11-28)
+
+* * *
+
 This is a note on politics.
 
 In the Acts of the Apostles from the New Testament we learn a great

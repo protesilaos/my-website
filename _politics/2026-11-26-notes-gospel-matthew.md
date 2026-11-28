@@ -3,6 +3,10 @@ title: "Political notes on the Gospel of Matthew"
 excerpt: "Political commentary on the Gospel of Matthew from the New Testament."
 ---
 
+**UPDATE 2026-11-28 23:18 +0200:** Also read [On intermediate findings (notes on the Quran)](https://protesilaos.com/books/2026-11-28-intermediate-findings-notes-quran/) (2026-11-28)
+
+* * *
+
 This is a comment on politics.
 
 In the Gospel of Matthew we have a story of infighting among the Jews.
