@@ -66,7 +66,11 @@ the GNU ELPA machinery automatically generates an Info manual out of it.
 <li><a href="#h:6a92a8b5-d766-42cc-8e5b-8dc255466a23">6.1. Standard note creation</a>
 <ul>
 <li><a href="#h:e2809afb-5c6c-4a20-9881-00c987bb5345">6.1.1. The <code>denote-directory</code> option</a></li>
-<li><a href="#h:f9204f1f-fcee-49b1-8081-16a08a338099">6.1.2. The <code>denote-prompts</code> option</a></li>
+<li><a href="#h:f9204f1f-fcee-49b1-8081-16a08a338099">6.1.2. The <code>denote-prompts</code> option</a>
+<ul>
+<li><a href="#h:470897d3-827c-46fb-8813-bc807f0e709b">6.1.2.1. Input multiple keywords at the minibuffer prompt</a></li>
+</ul>
+</li>
 <li><a href="#h:403422a7-7578-494b-8f33-813874c12da3">6.1.3. The <code>denote-history-completion-in-prompts</code> option</a></li>
 <li><a href="#h:f635a490-d29e-4608-9372-7bd13b34d56c">6.1.4. The <code>denote-templates</code> option</a></li>
 <li><a href="#h:887bdced-9686-4e80-906f-789e407f2e8f">6.1.5. Convenience commands for note creation</a>
@@ -815,14 +819,13 @@ of the following:
 <ul class="org-ul">
 <li><code>title</code>: Prompt for the title of the new note (<a href="#h:403422a7-7578-494b-8f33-813874c12da3">The <code>denote-history-completion-in-prompts</code> option</a>).</li>
 
-<li><code>keywords</code>: Prompts with completion for the keywords of the new note.
-Available candidates are those specified in the user option
-<code>denote-known-keywords</code>.  If the user option <code>denote-infer-keywords</code>
+<li><code>keywords</code>: Prompts with completion for the keywords of the new
+note. Available candidates are those specified in the user option
+<code>denote-known-keywords</code>. If the user option <code>denote-infer-keywords</code>
 is non-nil, keywords in existing note file names are included in the
-list of candidates.  The <code>keywords</code> prompt uses
-<code>completing-read-multiple</code>, meaning that it can accept multiple
-keywords separated by a comma (or whatever the value of <code>crm-separator</code>
-is).</li>
+list of candidates. Internall, the <code>keywords</code> prompt uses the
+function <code>completing-read-multiple</code>, meaning that it can accept
+multiple keywords (<a href="#h:470897d3-827c-46fb-8813-bc807f0e709b">Input multiple keywords at the minibuffer prompt</a>).</li>
 
 <li><code>file-type</code>: Prompts with completion for the file type of the new
 note.  Available candidates are those specified in the user option
@@ -903,6 +906,49 @@ Finally, this user option only affects the interactive use of the
 Lisp). In Lisp usage, the behaviour is always what the caller
 specifies, based on the supplied arguments.
 </p>
+</div>
+<div id="outline-container-h:470897d3-827c-46fb-8813-bc807f0e709b" class="outline-5">
+<h5 id="h:470897d3-827c-46fb-8813-bc807f0e709b"><span class="section-number-5">6.1.2.1.</span> Input multiple keywords at the minibuffer prompt</h5>
+<div class="outline-text-5" id="text-h:470897d3-827c-46fb-8813-bc807f0e709b">
+<p>
+Users can input more than one keyword at the relevant prompt by adding
+a comma or whatever is the default value of the <code>crm-separator</code>
+variable is (<a href="#h:f9204f1f-fcee-49b1-8081-16a08a338099">The <code>denote-prompts</code> option</a>). As soon as the comma is
+added, the minibuffer will start a new completion to fill in the next
+keyword.
+</p>
+
+<p>
+Users of Org mode may be used to input the colon (<code>:</code>) as a separator
+for tags, such as when invoking the command <code>org-set-tags-command</code>.
+Internally, Org achieves this by binding the <code>crm-separator</code> to a
+specific value, whereas Denote does not touch that variable.
+</p>
+
+<p>
+Users who want Denote to use the colon in addition to the comma can
+add this to their configuration:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><code>(define-advice denote-keywords-prompt (:around (&amp;rest args) prot)
+  (let ((crm-separator (propertize "[ \t]*[,:][ \t]*" 'separator "[,:]" 'description "comma or colon separated list")))
+    (apply args)))
+</code></pre>
+</div>
+
+<p>
+More generally, the occurence of the text <code>[,:]</code> in the above snippet
+can be updated to use the desired characters. In Emacs Lisp regular
+expression notation the <code>[abc]</code> represents a set of the characters,
+<code>a</code>, <code>b</code>, and <code>c</code>.
+</p>
+
+<p>
+When in doubt, use the Denote defaults: they are designed to work with
+Emacs conventions.
+</p>
+</div>
 </div>
 </div>
 <div id="outline-container-h:403422a7-7578-494b-8f33-813874c12da3" class="outline-4">
@@ -1845,7 +1891,7 @@ In concrete terms, this is a representation of the directory structures
 (notice the <code>.dir-locals.el</code> file is needed only for the silos):
 </p>
 
-<pre class="example" id="orgf6c6b2e">
+<pre class="example" id="org279ab3d">
 ;; This is the global value of 'denote-directory' (no need for a .dir-locals.el)
 ~/Documents/notes
 |-- 20210303T120534--this-is-a-test__journal_philosophy.txt
@@ -2426,7 +2472,7 @@ in place.
 Suppose you have an <code>.org</code> file with this front matter (<a href="#h:13218826-56a5-482a-9b91-5b6de4f14261">Front matter</a>):
 </p>
 
-<pre class="example" id="org7f3e755">
+<pre class="example" id="orge478afd">
 #+title:      My sample note file
 #+date:       [2022-08-05 Fri 13:10]
 #+filetags:   :testing:
@@ -2445,7 +2491,7 @@ Its file name reflects this information:
 You want to change its title and keywords manually, so you modify it thus:
 </p>
 
-<pre class="example" id="org878014a">
+<pre class="example" id="org36b8ca2">
 #+title:      My modified sample note file
 #+date:       [2022-08-05 Fri 13:10]
 #+filetags:   :testing:denote:emacs:
@@ -3170,7 +3216,7 @@ cell of the form <code>(COMPONENT . METHOD)</code>. For example, here is the
 default value:
 </p>
 
-<pre class="example" id="org000ff58">
+<pre class="example" id="orgbd2d081">
 '((title . denote-sluggify-title)
   (signature . denote-sluggify-signature)
   (keyword . denote-sluggify-keyword))
@@ -3884,7 +3930,7 @@ This is how it looks for Org mode (when <code>denote-file-type</code> is set to
 the <code>org</code> symbol, which is the default):
 </p>
 
-<pre class="example" id="org649f545">
+<pre class="example" id="org88b5bba">
 #+title:      This is a sample note
 #+date:       [2022-06-30 Thu 16:09]
 #+filetags:   :denote:testing:
@@ -3896,7 +3942,7 @@ For Markdown with YAML (<code>denote-file-type</code> has the <code>markdown-yam
 value), the front matter looks like this:
 </p>
 
-<pre class="example" id="orgbdc68d1">
+<pre class="example" id="orgc6a4043">
 ---
 title:      "This is a sample note"
 date:       2022-06-30T16:09:58+03:00
@@ -3910,7 +3956,7 @@ For Markdown with TOML (<code>denote-file-type</code> has the <code>markdown-tom
 value), it is:
 </p>
 
-<pre class="example" id="org038eca3">
+<pre class="example" id="org053690b">
 +++
 title      = "This is a sample note"
 date       = 2022-06-30T16:10:13+03:00
@@ -3924,7 +3970,7 @@ And for plain text (<code>denote-file-type</code> has the <code>text</code> valu
 the following:
 </p>
 
-<pre class="example" id="org463dd4e">
+<pre class="example" id="org6cbb75e">
 title:      This is a sample note
 date:       2022-06-30
 tags:       denote  testing
@@ -4267,7 +4313,7 @@ Links to files whose names match the given search terms are inserted
 as a typographic list, such as:
 </p>
 
-<pre class="example" id="org0f6da77">
+<pre class="example" id="orgb5f734c">
 - link1
 - link2
 - link3
@@ -4285,7 +4331,7 @@ When called with a prefix argument (<code>C-u</code>) <code>denote-add-links</co
 format all links as <code>[[denote:IDENTIFIER]]</code>, hence a typographic list:
 </p>
 
-<pre class="example" id="orgf4ab5f7">
+<pre class="example" id="org4a75c1a">
 - [[denote:IDENTIFIER-1]]
 - [[denote:IDENTIFIER-2]]
 - [[denote:IDENTIFIER-3]]
@@ -4648,7 +4694,7 @@ link to the current file occurs together with its context. It looks
 like this (plus the appropriate fontification):
 </p>
 
-<pre class="example" id="org64a2a0d">
+<pre class="example" id="orgd5b0149">
 Backlinks to "On being honest" (20220614T130812)
 ------------------------------------------------
 
@@ -6111,7 +6157,7 @@ in light of the user option <code>denote-file-name-components-order</code>
 easier to perform complex queries like:
 </p>
 
-<pre class="example" id="org034355f">
+<pre class="example" id="org8f7b0cf">
 (denote-regexp :keywords '(or "agenda" (and "project" "inprogress")))
 </pre>
 
@@ -6661,7 +6707,7 @@ Consider then, how Dired will sort those files by their identifier:
 Whereas on the command line, we can get the following:
 </p>
 
-<pre class="example" id="org36dbb06">
+<pre class="example" id="org0bd8cdf">
 $ ls | sort -t _ -k 2
 20220929T200432--testing-file-one__alpha.txt
 20220929T200632--testing-file-three__alpha.txt
@@ -8387,7 +8433,7 @@ take you to the source file.  There do <code>M-x eval-expression</code>, which
 will bring up a minibuffer prompt.  At the prompt evaluate:</li>
 </ol>
 
-<pre class="example" id="orgdc3ccbc">
+<pre class="example" id="orga115f32">
 (kill-new (expand-file-name (buffer-file-name)))
 </pre>
 
@@ -8397,7 +8443,7 @@ will bring up a minibuffer prompt.  At the prompt evaluate:</li>
 <li>In a terminal emulator or an <code>M-x shell</code> buffer execute:</li>
 </ol>
 
-<pre class="example" id="org75b45c4">
+<pre class="example" id="org4738512">
 emacs -Q
 </pre>
 
@@ -8409,7 +8455,7 @@ Only the default settings are loaded.</li>
 like the following and try to reproduce the issue:</li>
 </ol>
 
-<pre class="example" id="org2e5cc85">
+<pre class="example" id="orgf0dc42f">
 (require 'denote "/full/path/to/what/you/got/denote.el")
 
 ;; Your configurations here
@@ -8470,7 +8516,7 @@ do it once. It will allow you to make contributions to Emacs in
 general.
 </p>
 
-<pre class="example" id="orgb512828">
+<pre class="example" id="orga3c6745">
 Please email the following information to assign@gnu.org, and we
 will send you the assignment form for your past and future changes.
 
@@ -9187,17 +9233,17 @@ maxbrieiev, mentalisttraceur, nescias, pmenair, relict007, skissue.</dd>
 <dt>Ideas and/or user feedback</dt><dd>Aaron Jensen, Abin Simon, Aditya
 Yadav, Alan Schmitt, Aleksandr Vityazev, Alex Griffin, Alex
 Hirschfeld, Alexis Purslane, Alfredo Borrás, Ali Bozorgzadeh, Alp
-Eren Kose, André Bering, Ashton Wiersdorf, Bhargav Kulkarni,
-Benjamin Kästner, Claudio Migliorelli, Claudiu Tănăselia, Colin
-McLear, Cosmin-Octavian C, Damien Cassou, Davi Ramos, Elias Storms,
-Federico Stilman, Florian, Frédéric Willem Frank Ehmsen, Glenna D.,
-Guo Yong, Hanspeter Gisler Harold Ollivier, Honza Pokorný,
-IceAsteroid, Jack Baty, Jay Rajput, Jean-Charles Bagneris, Jeff
-Valk, Jens Östlund, Jeremy Friesen, Jonathan Sahar, Johan Bolmsjö,
-Jonas Großekathöfer, Jousimies, Juanjo Presa, Julian Hoch, Kai von
-Fintel, Kaushal Modi, Kevin Izevbigie, Kolmas, Lukas C. Bossert, M.
-Hadi Timachi, Maikol Solis, Mark Olson, Michael Jones, Mirko
-Hernandez, Morten Kjeldgaard, Niall Dooley, Nick Bell, Nicola
+Eren Kose, André Bering, Ashish Panigrahi, Ashton Wiersdorf, Bhargav
+Kulkarni, Benjamin Kästner, Claudio Migliorelli, Claudiu Tănăselia,
+Colin McLear, Cosmin-Octavian C, Damien Cassou, Davi Ramos, Elias
+Storms, Federico Stilman, Florian, Frédéric Willem Frank Ehmsen,
+Glenna D., Guo Yong, Hanspeter Gisler Harold Ollivier, Honza
+Pokorný, IceAsteroid, Jack Baty, Jay Rajput, Jean-Charles Bagneris,
+Jeff Valk, Jens Östlund, Jeremy Friesen, Jonathan Sahar, Johan
+Bolmsjö, Jonas Großekathöfer, Jousimies, Juanjo Presa, Julian Hoch,
+Kai von Fintel, Kaushal Modi, Kevin Izevbigie, Kolmas, Lukas C.
+Bossert, M. Hadi Timachi, Maikol Solis, Mark Olson, Michael Jones,
+Mirko Hernandez, Morten Kjeldgaard, Niall Dooley, Nick Bell, Nicola
 Gnecco, Oliver Epper, Paul van Gelder, Peter Prevos, Peter Smith,
 Riccardo Giannitrapani, Rory Molinari, Samuel W. Flint, Sergio Rey,
 Suhail Singh, Shreyas Ragavan, Stefan Thesing, Summer Emacs, Sven
