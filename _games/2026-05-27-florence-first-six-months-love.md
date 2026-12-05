@@ -1,5 +1,5 @@
 ---
-title: "Games: Florence (plus the First Six Months of Love)"
+title: "Game: Florence (plus the First Six Months of Love)"
 excerpt: "Barely a 'game', but a fine story regardless."
 ---
 

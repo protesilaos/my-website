@@ -1,5 +1,5 @@
 ---
-title: "Games: What Remains of Edith Finch"
+title: "Game: What Remains of Edith Finch"
 excerpt: "An interactive narrative about the misfortunes of the Finch family, plus some philosophical commentary of mine."
 ---
 

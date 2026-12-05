@@ -1,5 +1,5 @@
 ---
-title: "Games: Halo: Reach"
+title: "Game: Halo: Reach"
 excerpt: "About one of the games in 'Halo: The Master Chief Collection', plus philosophical commentary."
 ---
 

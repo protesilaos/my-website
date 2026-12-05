@@ -1,5 +1,5 @@
 ---
-title: "Games: Halo: The Master Chief Collection"
+title: "Game: Halo: The Master Chief Collection"
 excerpt: "First-person shooter games from the expansive Halo universe, plus philosophical thoughts of mine."
 ---
 

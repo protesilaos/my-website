@@ -1,5 +1,5 @@
 ---
-title: "Games: Borderlands 3"
+title: "Game: Borderlands 3"
 excerpt: "An excellent first-person shooter that provides a commentary on the excesses of our world."
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: "Games: Hyper Light Drifter"
+title: "Game: Hyper Light Drifter"
 excerpt: "A wonderful adventure with impressive pixel art, memorable music, and interesting story-telling."
 ---
 

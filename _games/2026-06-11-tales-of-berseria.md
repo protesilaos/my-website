@@ -1,5 +1,5 @@
 ---
-title: "Games: Tales of Berseria"
+title: "Game: Tales of Berseria"
 excerpt: "A nice Japanese role-playing game with a profound story."
 ---
 

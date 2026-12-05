@@ -1,5 +1,5 @@
 ---
-title: "Games: Bravely Default II"
+title: "Game: Bravely Default II"
 excerpt: "A Japanese Role Playing Game with great gameplay."
 ---
 

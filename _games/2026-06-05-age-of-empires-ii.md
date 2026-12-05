@@ -1,5 +1,5 @@
 ---
-title: "Games: Age of Empires II"
+title: "Game: Age of Empires II"
 excerpt: "The Age of Empires II is one of the best games ever made. It is still getting support and has practically infinite replay value."
 ---
 
