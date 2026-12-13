@@ -8,6 +8,17 @@ EmacsConf 2026. Apart from the talks, there is an open microphone
 "hallway" room where anyone can join and talk about random stuff with
 audio and video enabled: <https://emacsconf.org/2026/talks/sun-hallway/>.
 
-I will be there from around 16:00 to 18:00 Europe/Athens time (09:00
-to 11:00 US Eastern). This is just to get a feel for it and maybe chat
-with people.
+I will be there from around 16:00 to 17:00 Europe/Athens time (09:00
+to 10:00 US Eastern) and then from around 20:30 Europe/Athens (13:30
+US Eastern) to the end of the conference. This is just to get a feel
+for it and maybe chat with people.
+
+I am also on IRC as `protesilaos` in the following channels: `#emacs`,
+`#emacsconf`, `#emacsconf-gen`, `#emacsconf-dev`, `#emacsconf-org`.
+
+* * *
+
+**UPDATE 2026-12-13 15:20 +0200:** The organisers needed help so I
+volunteered to host the talk _"Team-oriented AI-activity: Beyond the
+chatbot -- Towards convivial AI workflow frameworks"_. I am thus
+updating the times I will be in the hallway.
