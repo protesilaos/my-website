@@ -9,8 +9,8 @@ redirect_from:
 ---
 
 <p>
-[ Last revised and exported on <b>2026-12-02 08:23:50 +0200</b> with a word
-  count of <b>122900</b>. ]
+[ Last revised and exported on <b>2026-12-13 09:04:20 +0200</b> with a word
+  count of <b>122915</b>. ]
 </p>
 
 <p>
@@ -442,7 +442,7 @@ For the Included Linux and Emacs Setups (dotfiles).</li>
 <p>
 I track the emacs.git trunk, as I am the maintainer of several Emacs
 packages and a contributor to Emacs core. Here are my current settings
-(2026-12-02 08:23:50 +0200):
+(2026-12-13 09:04:20 +0200):
 </p>
 
 <div class="org-src-container">
@@ -536,7 +536,7 @@ Here is a schematic representation of this directory structure (files
 shown here may not reflect the latest state of the project):
 </p>
 
-<pre class="example" id="orgdffca6c">
+<pre class="example" id="org498498b">
 ~/Git/Projects/dotfiles/emacs/.emacs.d $ tree -aF
 ./
 ├── early-init.el
@@ -616,7 +616,7 @@ the <code>stow</code> system package (all my dotfiles are stowed in place with
 this program):
 </p>
 
-<pre class="example" id="orgc5e3607">
+<pre class="example" id="org6087574">
 ~/Git/Projects/dotfiles $ stow -t $HOME emacs
 </pre>
 
@@ -624,7 +624,7 @@ this program):
 If I ever add/remove files, I do this instead:
 </p>
 
-<pre class="example" id="orgdb59e82">
+<pre class="example" id="org2fd255f">
 ~/Git/Projects/dotfiles $ stow -t $HOME -R emacs
 </pre>
 
@@ -1126,6 +1126,7 @@ either under version control or backed up to a flash drive.
 <pre class="src src-emacs-lisp"><code>(setq make-backup-files nil)
 (setq backup-inhibited nil) ; Not sure if needed, given `make-backup-files'
 (setq create-lockfiles nil)
+(setq auto-save-default nil)
 </code></pre>
 </div>
 </div>
@@ -1547,7 +1548,7 @@ the expansion of the macro is nil, not the actual code with comments
 around it.
 </p>
 
-<pre class="example" id="org27ad4f0">
+<pre class="example" id="org06a1552">
 (defmacro prot-emacs-comment (&amp;rest body)
   "Do nothing with BODY and return nil, with no side effects."
   (declare (indent defun))
@@ -1629,7 +1630,7 @@ directly from source, per the built-in <code>package-vc-install</code> function.
 Some examples of the forms together with the macroexpanded code:
 </p>
 
-<pre class="example" id="org308eccc">
+<pre class="example" id="org8a1c8d5">
 (prot-emacs-install modus-themes)
 ;; =&gt; (progn
 ;; =&gt;   (unless (package-installed-p 'modus-themes)
@@ -1713,7 +1714,7 @@ macro in action. I put the code it produces in a comment right below,
 for your convenience.
 </p>
 
-<pre class="example" id="orgf240854">
+<pre class="example" id="org8b5f39d">
 (prot-emacs-hook
   text-mode-hook
   test-fn-1)
@@ -1879,7 +1880,7 @@ autoloads in the configuration. They only apply to my setup, anyway.
 The macro works like this:
 </p>
 
-<pre class="example" id="orga40a22d">
+<pre class="example" id="org7cc69f1">
 (prot-emacs-autoload test-fn-1 "test-file")
 ;; =&gt; (autoload #'test-fn-1 "test-file")
 
@@ -4439,7 +4440,7 @@ same result they would have had they been executed in a terminal
 emulator. For example:
 </p>
 
-<pre class="example" id="org8acf721">
+<pre class="example" id="org4506976">
 echo -e "\e[31mThis text is red\e[0m"
 </pre>
 
@@ -4491,7 +4492,7 @@ described in great detail in the doc string of the variable
 <code>compilation-error-regexp-alist</code>. Here is a sample:
 </p>
 
-<pre class="example" id="org883509f">
+<pre class="example" id="orgb327842">
 (add-to-list 'compilation-error-regexp-alist-alist
              '(prot-sample
                "^[\s\t]*\\(?:.*(\\)\\(?1:.*\\):\\(?2:[0-9]+\\)?:\\(?3:[0-9]+\\)?"
@@ -7722,7 +7723,7 @@ command runs it deletes the popup frame. This way we do not end up
 with more frames than we need. Here is the sample of what it does:
 </p>
 
-<pre class="example" id="orgc697dab">
+<pre class="example" id="org45e0b2e">
 (with-eval-after-load 'org-capture
   (add-hook 'org-capture-after-finalize-hook #'prot-window-delete-popup-frame))
 
@@ -7750,7 +7751,7 @@ At my system level I also have keybindings bound to call the following
 daemon or <code>server-mode</code>):
 </p>
 
-<pre class="example" id="orgb13e6c5">
+<pre class="example" id="org5828cdf">
 # Run `org-capture` in a popup frame that is deleted after you are done.
 emacsclient -e '(prot-window-popup-org-capture)'
 
@@ -7828,7 +7829,7 @@ the variable <code>uniquify-buffer-name-style</code> does a good job at
 explaining the various patterns:
 </p>
 
-<pre class="example" id="orgf6de52f">
+<pre class="example" id="orgc311a89">
 For example, the files ‘/foo/bar/mumble/name’ and ‘/baz/quux/mumble/name’
 would have the following buffer names in the various styles:
 
@@ -8004,7 +8005,7 @@ Each element of the alist (i.e. one of the lists) is of the
 following form:
 </p>
 
-<pre class="example" id="orgc9fac64">
+<pre class="example" id="org9555ccf">
   (BUFFER-MATCHER
    FUNCTIONS-TO-DISPLAY-BUFFER
    OTHER-PARAMETERS)
@@ -8308,6 +8309,8 @@ screen real estate (<a href="#h:080aa291-95b4-4d54-8783-d156b13190e9">The <code>
 (prot-emacs-configure
   (prot-emacs-install beframe)
   (require 'beframe)
+
+  (setq beframe-global-buffers '("\\*scratch\\*" "\\*Messages\\*" "\\*Backtrace\\*" rcirc-mode))
 
   (setq beframe-functions-in-frames '(project-prompt-project-dir))
 
@@ -9953,7 +9956,7 @@ file system path, with an optional extension for a match inside the
 file, as documented in the manual. Evaluate this inside of Emacs:
 </p>
 
-<pre class="example" id="org2acba2d">
+<pre class="example" id="orgb9f2a92">
 (info "(org) Search Options")
 </pre>
 
@@ -10043,7 +10046,7 @@ We can load the requisite code for the languages we care about with
 something like the following:
 </p>
 
-<pre class="example" id="org8544cbf">
+<pre class="example" id="org6825bc9">
 (require 'ob-python)
 
 ;; OR
@@ -10249,7 +10252,7 @@ everything (<a href="#h:7fe87b83-2815-4617-a5f9-d3417dd9d248">The <code>prot-ema
                ,(concat "* TODO %^{Title} %^g\n" without-time)
                :empty-lines 1)
               ("w" "Wishlist" entry
-               (file+olp file "All tasks" "Wishlist")
+               (file+headline ,file "Wishlist")
                ,(concat "* %^{Title} %^g\n" without-time)
                :empty-lines 1)
               ("·" "") ; HACK to get a divider
@@ -10263,11 +10266,11 @@ everything (<a href="#h:7fe87b83-2815-4617-a5f9-d3417dd9d248">The <code>prot-ema
                :prepend t
                :empty-lines 1)
               ("p" "Prot Asks" entry
-               (file+headline ,file "Prot Asks")
+               (file+olp ,file "Meetings" "Prot Asks")
                ,(concat "* TODO %^{Title}\n" with-time)
                :empty-lines 1)
               ("v" "Video call" entry
-               (file+headline ,file "Video calls")
+               (file+olp ,file "Meetings" "Video calls")
                ,(concat "* TODO %^{Title}\n" with-time)
                :empty-lines 1))))))
 </code></pre>
@@ -10947,7 +10950,7 @@ client in a given file, do <code>M-x eglot</code>. To make this happen
 automatically for every newly visited file, add a hook like this:
 </p>
 
-<pre class="example" id="orgb353d30">
+<pre class="example" id="org3d5d4e8">
 (add-hook 'SOME-MAJOR-mode #'eglot-ensure)
 </pre>
 
@@ -11856,7 +11859,7 @@ user option <code>auth-sources</code>. I set it to a single GPG-encrypted entry.
 The contents of that file look like this:
 </p>
 
-<pre class="example" id="org547419f">
+<pre class="example" id="orga2e4494">
 machine pub port 993 login SOME-USER-NAME-HERE-1 password SOME-PASSWORD-HERE
 machine inf port 993 login SOME-USER-NAME-HERE-2 password SOME-PASSWORD-HERE
 
@@ -11868,7 +11871,7 @@ machine mail.other-server.com port 465 login SOME-USER-NAME-HERE-2 password SOME
 Each line can be read as a map of key-value pairs. Think of it like this:
 </p>
 
-<pre class="example" id="orgddc831f">
+<pre class="example" id="orgbc31a1a">
 machine pub
 port 993
 login SOME-USER-NAME-HERE-1
@@ -11931,7 +11934,7 @@ When replying to emails I receive, I normally comment inline by citing
 the original message. Concretely, this looks like this:
 </p>
 
-<pre class="example" id="orgb2fdbd9">
+<pre class="example" id="org39a86e7">
 &gt; Some text I am commenting on.
 
 My comment on it.
@@ -11943,7 +11946,7 @@ message includes the <code>From</code> and <code>Date</code> headers, so the ori
 I am replying to looks like this in my message composition buffer:
 </p>
 
-<pre class="example" id="org441c111">
+<pre class="example" id="org0ecde99">
 &gt; From: Some Name &lt;name@domain.tld&gt;
 &gt; Date: Tue,  9 Jan 2024 06:58:38 +0200
 &gt;
@@ -11965,7 +11968,7 @@ thus frequently elide text by marking it and then typing <code>C-c C-e</code>
 turns the region into a cited snippet that references the line count, like:
 </p>
 
-<pre class="example" id="org079c6e3">
+<pre class="example" id="org1cebc4f">
 &gt; From: Some Name &lt;name@domain.tld&gt;
 &gt; Date: Tue,  9 Jan 2024 06:58:38 +0200
 &gt;
@@ -12085,7 +12088,7 @@ long time until my outgoing messages started getting rejected as spam.
 Here is the Emacs part I used to have:
 </p>
 
-<pre class="example" id="org073e41e">
+<pre class="example" id="org77624b7">
 (use-package sendmail
   :ensure nil
   :after message
@@ -12207,7 +12210,7 @@ directed to. This is what the user options <code>notmuch-identities</code> and
 The format of <code>notmuch-identities</code> is like this:
 </p>
 
-<pre class="example" id="org674474a">
+<pre class="example" id="org100678e">
 (setq notmuch-identities '("Protesilaos &lt;someone@somewhere.com&gt;" "Prot &lt;just-my-nickname@somewhere.com&gt;"))
 </pre>
 
@@ -12219,7 +12222,7 @@ root of the directory that <code>notmuch</code> indexes, so something like
 structure looks like this:
 </p>
 
-<pre class="example" id="org2f3dbcd">
+<pre class="example" id="org0642bf4">
 (setq notmuch-fcc-dirs
       '(("someone@somewhere.com" . "someone/Sent")
         ("nickname@somewhere.com" . "nickname/Sent")))
@@ -13355,7 +13358,7 @@ file (<a href="#h:24f17614-ee3d-4cd1-bbe3-f53e4f39c281">The <code>prot-emacs-ema
 What you see there is three separate email accounts.
 </p>
 
-<pre class="example" id="orga6f7497">
+<pre class="example" id="org7846408">
 # Gandi
 ####################################################################################################
 IMAPAccount gandi
@@ -13452,7 +13455,7 @@ as with <code>mbsync</code>, I retrieve the user name and password via commands
 that read from the <code>~/.authinfo</code> file (<a href="#h:bf540a85-12a6-4005-bf00-2ff3370e5adb">Contents of my <code>.mbsyncrc</code></a>).
 </p>
 
-<pre class="example" id="org0430882">
+<pre class="example" id="org9733620">
 # See my mbsync config, which is reflected here.
 # https://github.com/protesilaos/dotfiles
 
@@ -13830,7 +13833,7 @@ string to the URL and them optional keywords. Those keywords are tags
 which expose the feed to relevant queries. Here is an example:
 </p>
 
-<pre class="example" id="orgcd83d74">
+<pre class="example" id="org8d3a75d">
 (setq elfeed-feeds '(("https://protesilaos.com/codelog.xml" emacs linux)
                      ("https://protesilaos.com/interpretations.xml" art philosophy)))
 </pre>
@@ -22047,7 +22050,7 @@ it (long-term though, as it is a lot of work to document everything).
 This question is about the following pattern:
 </p>
 
-<pre class="example" id="org05a2dec">
+<pre class="example" id="orgd83f5fa">
 ;; I usually have this:
 (setq var-1 val-1)
 (setq var-2 val-2)
@@ -22079,7 +22082,7 @@ which themselves take some effort to figure out.
 This is about the following pattern:
 </p>
 
-<pre class="example" id="org59feaee">
+<pre class="example" id="org06fb9a0">
 (define-key some-map [remap old-command] #'new-command)
 </pre>
 
