@@ -484,6 +484,29 @@ to blend Standard and Modus into one collection).
 + Backronym: Standard Themes Are Not Derivatives but the
   Affectionately Reimagined Default ... themes.
 
+## Denote data
+
+An optional, in-memory cache that can speed up all sorts of Denote
+operations, such as for retrieving backlinks and finding the path to a
+given Denote identifier. Enable `denote-data-mode` and the rest will
+happen in the background. Re-enable the mode if you ever need to
+rebuild the cache.
+
+If you are happy with your current use of Denote, you do not need
+`denote-data`.
+
+This package can open up new possibilities for package developers. Its
+data can be used to display a graph or other visuals, to perform
+`completion-at-point-functions`, and more.
+
+`denote-data` implements what is described in the manual of Denote
+about abstractions that can extend how Denote retrieves relevant data:
+<https://protesilaos.com/emacs/denote#h:175b3b5f-4490-4cb0-81d7-26652cf08e79>.
+
++ Package name (GNU ELPA): `denote-data`
++ Git repository: <https://github.com/protesilaos/denote-data>
++ Backronym: DENOTE ... Data Assiduously Transferred Asynchronously.
+
 ## Consult-Denote
 
 Glue code to integrate my `denote` package with Daniel Mendler's
