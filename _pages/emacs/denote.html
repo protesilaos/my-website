@@ -1891,7 +1891,7 @@ In concrete terms, this is a representation of the directory structures
 (notice the <code>.dir-locals.el</code> file is needed only for the silos):
 </p>
 
-<pre class="example" id="org218f4ca">
+<pre class="example" id="orgfb814f7">
 ;; This is the global value of 'denote-directory' (no need for a .dir-locals.el)
 ~/Documents/notes
 |-- 20210303T120534--this-is-a-test__journal_philosophy.txt
@@ -2472,7 +2472,7 @@ in place.
 Suppose you have an <code>.org</code> file with this front matter (<a href="#h:13218826-56a5-482a-9b91-5b6de4f14261">Front matter</a>):
 </p>
 
-<pre class="example" id="org5c1df1e">
+<pre class="example" id="orgd5c24ec">
 #+title:      My sample note file
 #+date:       [2022-08-05 Fri 13:10]
 #+filetags:   :testing:
@@ -2491,7 +2491,7 @@ Its file name reflects this information:
 You want to change its title and keywords manually, so you modify it thus:
 </p>
 
-<pre class="example" id="org0d605a7">
+<pre class="example" id="org157eba0">
 #+title:      My modified sample note file
 #+date:       [2022-08-05 Fri 13:10]
 #+filetags:   :testing:denote:emacs:
@@ -3216,7 +3216,7 @@ cell of the form <code>(COMPONENT . METHOD)</code>. For example, here is the
 default value:
 </p>
 
-<pre class="example" id="org869ac7f">
+<pre class="example" id="orgc22b9e3">
 '((title . denote-sluggify-title)
   (signature . denote-sluggify-signature)
   (keyword . denote-sluggify-keyword))
@@ -3930,7 +3930,7 @@ This is how it looks for Org mode (when <code>denote-file-type</code> is set to
 the <code>org</code> symbol, which is the default):
 </p>
 
-<pre class="example" id="org9eae604">
+<pre class="example" id="orgc628bce">
 #+title:      This is a sample note
 #+date:       [2022-06-30 Thu 16:09]
 #+filetags:   :denote:testing:
@@ -3942,7 +3942,7 @@ For Markdown with YAML (<code>denote-file-type</code> has the <code>markdown-yam
 value), the front matter looks like this:
 </p>
 
-<pre class="example" id="orgccc37ee">
+<pre class="example" id="orge4b2dae">
 ---
 title:      "This is a sample note"
 date:       2022-06-30T16:09:58+03:00
@@ -3956,7 +3956,7 @@ For Markdown with TOML (<code>denote-file-type</code> has the <code>markdown-tom
 value), it is:
 </p>
 
-<pre class="example" id="orgab9d72a">
+<pre class="example" id="org733ab8b">
 +++
 title      = "This is a sample note"
 date       = 2022-06-30T16:10:13+03:00
@@ -3970,7 +3970,7 @@ And for plain text (<code>denote-file-type</code> has the <code>text</code> valu
 the following:
 </p>
 
-<pre class="example" id="org985844f">
+<pre class="example" id="orgb688cef">
 title:      This is a sample note
 date:       2022-06-30
 tags:       denote  testing
@@ -4313,7 +4313,7 @@ Links to files whose names match the given search terms are inserted
 as a typographic list, such as:
 </p>
 
-<pre class="example" id="orgdaa0b33">
+<pre class="example" id="orgec8a3e8">
 - link1
 - link2
 - link3
@@ -4331,7 +4331,7 @@ When called with a prefix argument (<code>C-u</code>) <code>denote-add-links</co
 format all links as <code>[[denote:IDENTIFIER]]</code>, hence a typographic list:
 </p>
 
-<pre class="example" id="orgf72cacd">
+<pre class="example" id="orgf6c8cfb">
 - [[denote:IDENTIFIER-1]]
 - [[denote:IDENTIFIER-2]]
 - [[denote:IDENTIFIER-3]]
@@ -4694,7 +4694,7 @@ link to the current file occurs together with its context. It looks
 like this (plus the appropriate fontification):
 </p>
 
-<pre class="example" id="org5840d90">
+<pre class="example" id="org862cc88">
 Backlinks to "On being honest" (20220614T130812)
 ------------------------------------------------
 
@@ -5674,20 +5674,29 @@ here (either use the Git repositories or email Protesilaos directly).
 <h3 id="h:1c62cd23-de76-43b9-bc7c-fd23c5adae05"><span class="section-number-3">21.1.</span> Use the <code>denote-data</code> package to speed up certain operations</h3>
 <div class="outline-text-3" id="text-h:1c62cd23-de76-43b9-bc7c-fd23c5adae05">
 <p>
-[ This package is still in development. ]
+An optional, in-memory cache that can speed up all sorts of Denote
+operations, such as for retrieving backlinks and finding the path to a
+given Denote identifier (<a href="#h:175b3b5f-4490-4cb0-81d7-26652cf08e79">Abstractions for a cache or database</a>).
 </p>
 
 <p>
-The <code>denote-data</code> package by me (Protesilaos) extends Denote to have
-an optional, in-memory cache (<a href="#h:175b3b5f-4490-4cb0-81d7-26652cf08e79">Abstractions for a cache or database</a>).
-This makes it possible to maintain very large collections of files
-without noticing any performance penalty. It can also help with
-additional functionality that may be built on top, such as a graph
-view of all notes.
+Enable <code>denote-data-mode</code> and the rest will happen in the background.
+Re-enable the mode if you ever need to rebuild the cache.
+</p>
+
+<p>
+If you are happy with your current use of Denote, you do not need
+<code>denote-data</code>.
+</p>
+
+<p>
+This package can open up new possibilities for package developers. Its
+data can be used to display a graph or other visuals, to perform
+<code>completion-at-point-functions</code>, and more.
 </p>
 
 <ul class="org-ul">
-<li>Package name (GNU ELPA): <code>denote-data</code> (⚠️ Coming soon!)</li>
+<li>Package name (GNU ELPA): <code>denote-data</code></li>
 <li>Git repository: <a href="https://github.com/protesilaos/denote-data">https://github.com/protesilaos/denote-data</a></li>
 <li>Backronym: DENOTE &hellip; Data Assiduously Transferred Asynchronously.</li>
 </ul>
@@ -6157,7 +6166,7 @@ in light of the user option <code>denote-file-name-components-order</code>
 easier to perform complex queries like:
 </p>
 
-<pre class="example" id="orgdc928f4">
+<pre class="example" id="org71dc795">
 (denote-regexp :keywords '(or "agenda" (and "project" "inprogress")))
 </pre>
 
@@ -6707,7 +6716,7 @@ Consider then, how Dired will sort those files by their identifier:
 Whereas on the command line, we can get the following:
 </p>
 
-<pre class="example" id="orge8d0faa">
+<pre class="example" id="org09e9e00">
 $ ls | sort -t _ -k 2
 20220929T200432--testing-file-one__alpha.txt
 20220929T200632--testing-file-three__alpha.txt
@@ -8433,7 +8442,7 @@ take you to the source file.  There do <code>M-x eval-expression</code>, which
 will bring up a minibuffer prompt.  At the prompt evaluate:</li>
 </ol>
 
-<pre class="example" id="org9126137">
+<pre class="example" id="orgdffc3d7">
 (kill-new (expand-file-name (buffer-file-name)))
 </pre>
 
@@ -8443,7 +8452,7 @@ will bring up a minibuffer prompt.  At the prompt evaluate:</li>
 <li>In a terminal emulator or an <code>M-x shell</code> buffer execute:</li>
 </ol>
 
-<pre class="example" id="org3f3a08c">
+<pre class="example" id="org18f1f47">
 emacs -Q
 </pre>
 
@@ -8455,7 +8464,7 @@ Only the default settings are loaded.</li>
 like the following and try to reproduce the issue:</li>
 </ol>
 
-<pre class="example" id="org29de984">
+<pre class="example" id="orgd160b06">
 (require 'denote "/full/path/to/what/you/got/denote.el")
 
 ;; Your configurations here
@@ -8516,7 +8525,7 @@ do it once. It will allow you to make contributions to Emacs in
 general.
 </p>
 
-<pre class="example" id="org1dfb38b">
+<pre class="example" id="orga31d40f">
 Please email the following information to assign@gnu.org, and we
 will send you the assignment form for your past and future changes.
 
