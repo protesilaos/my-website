@@ -507,19 +507,6 @@ about abstractions that can extend how Denote retrieves relevant data:
 + Git repository: <https://github.com/protesilaos/denote-data>
 + Backronym: DENOTE ... Data Assiduously Transferred Asynchronously.
 
-## Consult-Denote
-
-Glue code to integrate my `denote` package with Daniel Mendler's
-`consult`. The idea is to enhance minibuffer interactions, such as by
-providing a preview of the file-to-linked/opened and by adding more
-sources to the `consult-buffer` command.
-
-+ Package name (GNU ELPA): `consult-denote`
-+ Official manual: <https://protesilaos.com/emacs/consult-denote>
-+ Git repository: <https://github.com/protesilaos/consult-denote>
-+ Backronym: Consult-Orchestrated Navigation and Selection of
-  Unambiguous Targets...denote.
-
 ## Denote Org (extras for integrating Denote with Org)
 
 The `denote-org` package contains extra features that better integrate
@@ -570,7 +557,20 @@ done by replacing all instances of `denote-journal-extras` with
 + Git repository: <https://github.com/protesilaos/denote-journal>
 + Backronym: Denote... Journaling Obviously Utilises Reasonableness
   Notwithstanding Affectionate Longing.
-  
+
+## Consult-Denote
+
+Glue code to integrate my `denote` package with Daniel Mendler's
+`consult`. The idea is to enhance minibuffer interactions, such as by
+providing a preview of the file-to-linked/opened and by adding more
+sources to the `consult-buffer` command.
+
++ Package name (GNU ELPA): `consult-denote`
++ Official manual: <https://protesilaos.com/emacs/consult-denote>
++ Git repository: <https://github.com/protesilaos/consult-denote>
++ Backronym: Consult-Orchestrated Navigation and Selection of
+  Unambiguous Targets...denote.
+
 ## Denote Merge
 
 The `denote-merge` package provides commands and relevant user options
