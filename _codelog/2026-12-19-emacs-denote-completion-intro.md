@@ -63,6 +63,19 @@ the package you had built from source:
   (add-hook 'completion-at-point-functions #'denote-completion-link))
 ```
 
+**UPDATE 2026-12-19 10:01 +0200:** You also need to have `denote-data`
+set up:
+
+```elisp
+(use-package denote-data
+  :ensure t
+  :init
+  ;; Here add any symbols you have modified which you want the cache to be aware of.
+  (setq denote-data-asynchronous-build-variables-extra nil)
+  :config
+  (denote-data-mode 1))
+```
+
 ## Sources
 
 + Package name (GNU ELPA): `denote-completion` (⚠️ Coming soon!!!)
