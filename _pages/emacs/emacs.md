@@ -453,37 +453,6 @@ behaviour.
 + Backronym: Directories Invariably Render Everything Decently; PDFs
   Require Extra Viewing Instructions for Emacs to Work.
 
-## Standard themes
-
-The `standard-themes` are a collection of light and dark themes for
-GNU Emacs. The `standard-light` and `standard-dark` emulate the
-out-of-the-box looks of Emacs (which technically do NOT constitute a
-theme) while bringing to them thematic consistency, customizability,
-and extensibility. Other themes are stylistic variations of those.
-
-In practice, the Standard themes take the default style of the
-font-lock and Org faces, complement it with a wider and harmonious
-colour palette, address many inconsistencies, and apply established
-semantic patterns across all interfaces by supporting a large number
-of packages.
-
-Starting with version `3.0.0`, the `standard-themes` are built on top of the
-`modus-themes`. This means that all customisation options of the Modus
-themes apply to the Standard themes. Same for all Modus commands that load a
-theme. Enable `standard-themes-take-over-modus-themes-mode` to set up this
-arrangement (or enable `modus-themes-include-derivatives-mode` instead
-to blend Standard and Modus into one collection).
-
-+ Package name (GNU ELPA): `standard-themes`
-+ Official manual: <https://protesilaos.com/emacs/standard-themes>
-+ Change log: <https://protesilaos.com/emacs/standard-themes-changelog>
-+ Sample pictures: <https://protesilaos.com/emacs/standard-themes-pictures>
-+ Git repositories:
-  + GitHub: <https://github.com/protesilaos/standard-themes>
-  + GitLab: <https://gitlab.com/protesilaos/standard-themes>
-+ Backronym: Standard Themes Are Not Derivatives but the
-  Affectionately Reimagined Default ... themes.
-
 ## Denote data
 
 An optional, in-memory cache that can speed up all sorts of Denote
@@ -637,6 +606,37 @@ technicalities, read the man page `sxhkd(1)`.
   + GitLab: <https://gitlab.com/protesilaos/sxhkdrc-mode>
 + Backronym: Such Xenotropic Hot Keys Demonstrate Robustness and
   Configurability ... mode.
+
+## Standard themes
+
+The `standard-themes` are a collection of light and dark themes for
+GNU Emacs. The `standard-light` and `standard-dark` emulate the
+out-of-the-box looks of Emacs (which technically do NOT constitute a
+theme) while bringing to them thematic consistency, customizability,
+and extensibility. Other themes are stylistic variations of those.
+
+In practice, the Standard themes take the default style of the
+font-lock and Org faces, complement it with a wider and harmonious
+colour palette, address many inconsistencies, and apply established
+semantic patterns across all interfaces by supporting a large number
+of packages.
+
+Starting with version `3.0.0`, the `standard-themes` are built on top of the
+`modus-themes`. This means that all customisation options of the Modus
+themes apply to the Standard themes. Same for all Modus commands that load a
+theme. Enable `standard-themes-take-over-modus-themes-mode` to set up this
+arrangement (or enable `modus-themes-include-derivatives-mode` instead
+to blend Standard and Modus into one collection).
+
++ Package name (GNU ELPA): `standard-themes`
++ Official manual: <https://protesilaos.com/emacs/standard-themes>
++ Change log: <https://protesilaos.com/emacs/standard-themes-changelog>
++ Sample pictures: <https://protesilaos.com/emacs/standard-themes-pictures>
++ Git repositories:
+  + GitHub: <https://github.com/protesilaos/standard-themes>
+  + GitLab: <https://gitlab.com/protesilaos/standard-themes>
++ Backronym: Standard Themes Are Not Derivatives but the
+  Affectionately Reimagined Default ... themes.
 
 ## Minibuffer Confines Transcended (mct.el)
 
