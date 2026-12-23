@@ -88,13 +88,13 @@ This is where we get the word _autonomy_, by the way, which consists
 of the Greek words for "self" and "rule" as equally important
 components. "Anarchy" and "chaos", two more beautiful words, are also
 relevant in this regard. As you can guess, I have a knack for pointing
-out words of Greek origin. Another stereotype right there!. _Kudos_
-for getting it. And, yes, you did not know that etymology.
+out words of Greek origin. Another stereotype right there! _Kudos_ for
+getting it. And, yes, you did not know that etymology.
 
 As stereotypes have it, I am a man of antitheses in synthesis. On the
 one hand, I provide incisive commentary on a wide range of topics. I
 will have you questioning the underpinnings of your worldview,
-disagreeing with me while sensing that I am onto something. On the
+disagreeing with me while sensing that I am on to something. On the
 other, I take nothing seriously enough. For example, I explained to my
 Chinese friend the opening words of _Dao De Jing_ upon first reading
 it. We were focused on the metaphysics and my friend thought I gave
