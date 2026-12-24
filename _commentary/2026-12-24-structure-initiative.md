@@ -42,7 +42,7 @@ in those anyway. What I want is stable dogs. Persistent fear begets
 maladjustment. By showing them love, I effectively introduce them to
 the possibility of love and the hope for love.
 
-There are four males and three females among them. The males are
+There are four females and three males among them. The males are
 already a bit bigger, while the females have slightly more cute
 features like shorter ears and smaller snouts. All of them are curious
 and courageous. They playfight with each other. I let them have it and
