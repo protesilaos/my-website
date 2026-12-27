@@ -271,7 +271,7 @@ is truly lost though. It is overrun by wannabes who think that K-Pop
 is real life.
 
 We still do things Our own way here. You submit to Our authority. Even
-that seemingly innocent fresh orange juice will have the Ministry of
+that seemingly innocuous fresh orange juice will have the Ministry of
 Wellness and Cockiness knocking on your door. You eat to live, not to
 have fun. Fun is when you write about your self, most Gracious, most
 Excellent, for you and other nerds to think they are doing something
