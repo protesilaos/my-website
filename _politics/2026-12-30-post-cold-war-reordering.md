@@ -1,5 +1,5 @@
 ---
-title: "The post-Cold War reordering"
+title: "The post Cold War reordering"
 excerpt: "Opinion on the historical trend of Western imperialism since the end of the Cold War."
 ---
 
