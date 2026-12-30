@@ -81,12 +81,13 @@ Current development target is 5.4.0-dev.
 <li><a href="#h:977c900d-0d6d-4dbb-82d9-c2aae69543d6">6.3. Italic constructs</a></li>
 <li><a href="#h:4fbfed66-5a89-447a-a07d-a03f6819c5bd">6.4. Option for which themes to toggle</a></li>
 <li><a href="#h:a10c0202-3683-4fad-9897-433c25e255f6">6.5. Option for which themes to rotate</a></li>
-<li><a href="#h:115e6c23-ee35-4a16-8cef-e2fcbb08e28b">6.6. Mixed fonts</a></li>
-<li><a href="#h:b7e328c0-3034-4db7-9cdf-d5ba12081ca2">6.7. Org mode blocks</a></li>
-<li><a href="#h:271eff19-97aa-4090-9415-a6463c2f9ae1">6.8. Heading styles</a></li>
-<li><a href="#h:16cf666c-5e65-424c-a855-7ea8a4a1fcac">6.9. UI typeface</a></li>
-<li><a href="#h:34c7a691-19bb-4037-8d2f-67a07edab150">6.10. Palette overrides</a></li>
-<li><a href="#h:287fb971-a866-4d88-9993-56e902dd63c4">6.11. Palette extension</a></li>
+<li><a href="#org16b6157">6.6. Option for which themes to load at random</a></li>
+<li><a href="#h:115e6c23-ee35-4a16-8cef-e2fcbb08e28b">6.7. Mixed fonts</a></li>
+<li><a href="#h:b7e328c0-3034-4db7-9cdf-d5ba12081ca2">6.8. Org mode blocks</a></li>
+<li><a href="#h:271eff19-97aa-4090-9415-a6463c2f9ae1">6.9. Heading styles</a></li>
+<li><a href="#h:16cf666c-5e65-424c-a855-7ea8a4a1fcac">6.10. UI typeface</a></li>
+<li><a href="#h:34c7a691-19bb-4037-8d2f-67a07edab150">6.11. Palette overrides</a></li>
+<li><a href="#h:287fb971-a866-4d88-9993-56e902dd63c4">6.12. Palette extension</a></li>
 </ul>
 </li>
 <li><a href="#h:f4d4b71b-2ca5-4c3d-b0b4-9bfd7aa7fb4d">7. Preview theme colors</a>
@@ -796,8 +797,76 @@ are introduced as part of 5.4.0-dev. ]
 </p>
 </div>
 </div>
+<div id="outline-container-org16b6157" class="outline-3">
+<h3 id="org16b6157"><span class="section-number-3">6.6.</span> Option for which themes to load at random</h3>
+<div class="outline-text-3" id="text-6-6">
+<p>
+[ The <code>modus-themes-to-load-at-random</code> is part of 5.4.0-dev. ]
+</p>
+
+<p>
+The user option <code>modus-themes-to-load-at-random</code> specifies which
+themes to consider when loading one at random with the commands
+<code>modus-themes-load-random</code>, <code>modus-themes-load-random-light</code>, and
+<code>modus-themes-load-random-dark</code>.
+</p>
+
+<p>
+Possible values include all themes returned by the function
+<code>modus-themes-get-themes</code> (<a href="#h:86eb375b-9be4-43ce-879a-0686a524a63b">Build on top of the Modus themes</a>). Below
+are some examples on how this can be configured.
+</p>
+
+<p>
+This is the simplest case. Just specify a list of Modus themes.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><code>;; Those specific themes
+(setq modus-themes-to-load-at-random '(modus-operandi modus-vivendi modus-vivendi-tinted))
+</code></pre>
+</div>
+
+<p>
+This is a list of themes minus those specified in the <code>lambda</code>.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><code>;; All themes except '(modus-operandi-tritanopia modus-vivendi-tritanopia)
+(setq modus-themes-to-load-at-random
+      (seq-remove
+       (lambda (theme)
+         (memq theme '(modus-operandi-tritanopia modus-vivendi-tritanopia)))
+       (modus-themes-get-themes)))
+</code></pre>
+</div>
+
+<p>
+And this one is for cases where a theme is built on top of Modus and
+the user wants to control the themes to load from which family.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-emacs-lisp"><code>;; If you are using `doric-themes-take-over-modus-themes-mode' or
+;; related, `modus-themes-get-themes' returns themes from that family
+;; alone.
+;;
+;; If you are using `modus-themes-include-derivatives-mode' you get
+;; all Modus themes.
+;;
+;; An alternative is (modus-themes-get-all-known-themes 'doric-themes)
+;; and the like.
+(setq modus-themes-to-load-at-random
+      (seq-remove
+       (lambda (theme)
+         (memq theme '(doric-pine doric-walnut)))
+       (modus-themes-get-themes)))
+</code></pre>
+</div>
+</div>
+</div>
 <div id="outline-container-h:115e6c23-ee35-4a16-8cef-e2fcbb08e28b" class="outline-3">
-<h3 id="h:115e6c23-ee35-4a16-8cef-e2fcbb08e28b"><span class="section-number-3">6.6.</span> Option for font mixing</h3>
+<h3 id="h:115e6c23-ee35-4a16-8cef-e2fcbb08e28b"><span class="section-number-3">6.7.</span> Option for font mixing</h3>
 <div class="outline-text-3" id="text-h:115e6c23-ee35-4a16-8cef-e2fcbb08e28b">
 <p>
 The user option <code>modus-themes-mixed-fonts</code> sets up Modus to render
@@ -825,7 +894,7 @@ faces (<a href="#h:defcf4fc-8fa8-4c29-b12e-7119582cc929">Font configurations for
 </div>
 </div>
 <div id="outline-container-h:b7e328c0-3034-4db7-9cdf-d5ba12081ca2" class="outline-3">
-<h3 id="h:b7e328c0-3034-4db7-9cdf-d5ba12081ca2"><span class="section-number-3">6.7.</span> Option for org-mode block styles</h3>
+<h3 id="h:b7e328c0-3034-4db7-9cdf-d5ba12081ca2"><span class="section-number-3">6.8.</span> Option for org-mode block styles</h3>
 <div class="outline-text-3" id="text-h:b7e328c0-3034-4db7-9cdf-d5ba12081ca2">
 <p>
 As part of version <code>4.4.0</code>, the <code>modus-themes-org-blocks</code> is no more.
@@ -841,7 +910,7 @@ provide the relevant setup (<a href="#h:8c842804-43b7-4287-b4e9-8c07d04d1f89">DI
 </div>
 </div>
 <div id="outline-container-h:271eff19-97aa-4090-9415-a6463c2f9ae1" class="outline-3">
-<h3 id="h:271eff19-97aa-4090-9415-a6463c2f9ae1"><span class="section-number-3">6.8.</span> Option for the headings&rsquo; overall style</h3>
+<h3 id="h:271eff19-97aa-4090-9415-a6463c2f9ae1"><span class="section-number-3">6.9.</span> Option for the headings&rsquo; overall style</h3>
 <div class="outline-text-3" id="text-h:271eff19-97aa-4090-9415-a6463c2f9ae1">
 <p>
 Brief: Heading styles with optional list of values per heading level.
@@ -1025,7 +1094,7 @@ done in older versions of the themes).
 </div>
 </div>
 <div id="outline-container-h:16cf666c-5e65-424c-a855-7ea8a4a1fcac" class="outline-3">
-<h3 id="h:16cf666c-5e65-424c-a855-7ea8a4a1fcac"><span class="section-number-3">6.9.</span> Option for variable-pitch font in UI elements</h3>
+<h3 id="h:16cf666c-5e65-424c-a855-7ea8a4a1fcac"><span class="section-number-3">6.10.</span> Option for variable-pitch font in UI elements</h3>
 <div class="outline-text-3" id="text-h:16cf666c-5e65-424c-a855-7ea8a4a1fcac">
 <p>
 Brief: Toggle the use of proportionately spaced (<code>variable-pitch</code>) fonts
@@ -1067,7 +1136,7 @@ is done by assigning the <code>variable-pitch</code> face to the relevant items.
 </div>
 </div>
 <div id="outline-container-h:34c7a691-19bb-4037-8d2f-67a07edab150" class="outline-3">
-<h3 id="h:34c7a691-19bb-4037-8d2f-67a07edab150"><span class="section-number-3">6.10.</span> Option for palette overrides</h3>
+<h3 id="h:34c7a691-19bb-4037-8d2f-67a07edab150"><span class="section-number-3">6.11.</span> Option for palette overrides</h3>
 <div class="outline-text-3" id="text-h:34c7a691-19bb-4037-8d2f-67a07edab150">
 <p>
 This section describes palette overrides in detail.  For a simpler
@@ -1227,7 +1296,7 @@ watch: <a href="https://protesilaos.com/codelog/2022-12-17-modus-themes-v4-demo/
 </div>
 </div>
 <div id="outline-container-h:287fb971-a866-4d88-9993-56e902dd63c4" class="outline-3">
-<h3 id="h:287fb971-a866-4d88-9993-56e902dd63c4"><span class="section-number-3">6.11.</span> Option to extend the palette</h3>
+<h3 id="h:287fb971-a866-4d88-9993-56e902dd63c4"><span class="section-number-3">6.12.</span> Option to extend the palette</h3>
 <div class="outline-text-3" id="text-h:287fb971-a866-4d88-9993-56e902dd63c4">
 <p>
 It is possible to extend the palette of each theme. For example, the
@@ -2837,7 +2906,7 @@ headers and citations.  Before I show the code, this is the anatomy
 of a message:
 </p>
 
-<pre class="example" id="orgf12ff2b">
+<pre class="example" id="org641a0f9">
 From: Protesilaos &lt;info@protesilaos.com&gt;
 To: Some Person &lt;test@domain.sample&gt;
 Subject: Test subject
@@ -4178,7 +4247,7 @@ relative to the color specified in the first row of the second column
 (pure white) and rounds the results:
 </p>
 
-<pre class="example" id="org4e2859b">
+<pre class="example" id="orga372476">
 |         | #ffffff |
 |---------+---------|
 | #ff0000 |    4.00 |
@@ -7324,7 +7393,7 @@ luminated, while black is <code>#000000</code> meaning that no light is present
 (notwithstanding display technology)).
 </p>
 
-<pre class="example" id="org702886d">
+<pre class="example" id="orgd546edd">
 | Name    |         | #ffffff | #000000 |
 |---------+---------+---------+---------|
 | red     | #ff0000 |    4.00 |    5.25 |
@@ -7369,7 +7438,7 @@ This phenomenon is best illustrated by the following table that measures
 the relative luminance of shades of red, yellow, magenta against white:
 </p>
 
-<pre class="example" id="org549b28c">
+<pre class="example" id="org87d2d18">
 |         | #ffffff |
 |---------+---------|
 | #990000 |    8.92 |
@@ -7729,7 +7798,7 @@ through this process.  You only need to do it once.  It will allow you
 to make contributions to Emacs in general.
 </p>
 
-<pre class="example" id="org3201282">
+<pre class="example" id="org5b08d73">
 Please email the following information to assign@gnu.org, and we
 will send you the assignment form for your past and future changes.
 
@@ -7835,17 +7904,17 @@ Wu, Philip Kaludercic, Pierre Téchoueyres, Pranshu Sharma,
 Przemysław Kryger, Robert Hepple, Roman Rudakov, Roshan Shariff,
 Russell Sim, Ryan Phillips, Rytis Paškauskas, Rudolf Adamkovič, Sam
 Kleinman, Samuel Culpepper, Saša Janiška, Shreyas Ragavan, Simon
-Pugnet, Stéphane Marks, Steve Downey, Tassilo Horn, Thanos Apollo,
-Thibaut Verron, Thomas Heartman, Togan Muftuoglu, Tony Zorman, Trey
-Merkley, Tomasz Hołubowicz, Toon Claes, Troy Brown, Uri Sharf,
-Utkarsh Singh, Vincent Foley, Yuta Yamamoto, Zoltan Kiraly. As well
-as users: Ben, CsBigDataHub1, Emacs Contrib, Eugene, Fourchaux,
-Fredrik, Moesasji, Nick, Summer Emacs, TheBlob42, TitusMu, Trey,
-aikrahguzar, amano-kenji, baconabo, bangedorrunt, bepolymathe,
-bit9tream, case-lambda, catweazle9, chainedghost, derek-upham,
-doolio, fleimgruber, gitrj95, iSeeU, jixiuf, ltmsyvag, okamsn,
-pedro-nonfree, pRot0ta1p, realazy, shimeike, shipmints, soaringbird,
-superuser-does, tumashu, vpxyz, wakamenod.</dd>
+Pugnet, Stéphane Marks, Spike Leung, Steve Downey, Tassilo Horn,
+Thanos Apollo, Thibaut Verron, Thomas Heartman, Togan Muftuoglu,
+Tony Zorman, Trey Merkley, Tomasz Hołubowicz, Toon Claes, Troy
+Brown, Uri Sharf, Utkarsh Singh, Vincent Foley, Yuta Yamamoto,
+Zoltan Kiraly. As well as users: Ben, CsBigDataHub1, Emacs Contrib,
+Eugene, Fourchaux, Fredrik, Moesasji, Nick, Summer Emacs, TheBlob42,
+TitusMu, Trey, aikrahguzar, amano-kenji, baconabo, bangedorrunt,
+bepolymathe, bit9tream, case-lambda, catweazle9, chainedghost,
+derek-upham, doolio, fleimgruber, gitrj95, iSeeU, jixiuf, ltmsyvag,
+okamsn, pedro-nonfree, pRot0ta1p, realazy, shimeike, shipmints,
+soaringbird, superuser-does, tumashu, vpxyz, wakamenod.</dd>
 
 <dt>Packaging</dt><dd>Basil L. Contovounesios, Eli Zaretskii,
 Glenn Morris, Mauro Aranda, Richard Stallman, Stefan Kangas (core
