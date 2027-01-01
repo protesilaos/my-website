@@ -7,7 +7,7 @@ permalink: /emacs/logos
 ---
 
 <p>
-This manual, written by Protesilaos Stavrou, describes the customization
+This manual, written by Protesilaos, describes the customization
 options for <code>logos</code> (or <code>logos.el</code>), and provides every other piece of
 information pertinent to it.
 </p>
@@ -81,7 +81,7 @@ Current development target is 1.3.0-dev.
 <h2 id="h:efc32d6b-9405-4f3c-9560-3229b3ce3866"><span class="section-number-2">1.</span> COPYING</h2>
 <div class="outline-text-2" id="text-h:efc32d6b-9405-4f3c-9560-3229b3ce3866">
 <p>
-Copyright (C) 2022-2023  Free Software Foundation, Inc.
+Copyright (C) 2022-2027  Free Software Foundation, Inc.
 </p>
 
 <blockquote>
@@ -127,11 +127,11 @@ want:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(let ((map global-map))
+<pre class="src src-emacs-lisp"><code>(let ((map global-map))
   (define-key map [remap narrow-to-region] #'logos-narrow-dwim)
   (define-key map [remap forward-page] #'logos-forward-page-dwim)
   (define-key map [remap backward-page] #'logos-backward-page-dwim))
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -200,7 +200,6 @@ M-x package-refresh-contents
 M-x package-install
 </pre>
 
-
 <p>
 And search for it.
 </p>
@@ -222,7 +221,7 @@ following commands in a shell prompt:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">cd ~/.emacs.d
+<pre class="src src-sh"><code>cd ~/.emacs.d
 
 # Create a directory for manually-installed packages
 mkdir manual-packages
@@ -232,7 +231,7 @@ cd manual-packages
 
 # Clone this repo, naming it "logos"
 git clone https://github.com/protesilaos/logos logos
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -240,9 +239,9 @@ Finally, in your <code>init.el</code> (or equivalent) evaluate this:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">;; Make Elisp files in that directory available to the user.
+<pre class="src src-emacs-lisp"><code>;; Make Elisp files in that directory available to the user.
 (add-to-list 'load-path "~/.emacs.d/manual-packages/logos")
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -279,7 +278,7 @@ manual.</li>
 </ul>
 
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(require 'logos)
+<pre class="src src-emacs-lisp"><code>(require 'logos)
 
 ;; If you want to use outlines instead of page breaks (the ^L):
 (setq logos-outlines-are-pages t)
@@ -313,7 +312,7 @@ manual.</li>
 
 ;; Also consider adding keys to `logos-focus-mode-map'.  They will take
 ;; effect when `logos-focus-mode' is enabled.
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
@@ -339,10 +338,10 @@ The present author&rsquo;s favourite settings given a <code>fill-column</code> o
 </p>
 
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(setq olivetti-body-width 0.7
+<pre class="src src-emacs-lisp"><code>(setq olivetti-body-width 0.7
       olivetti-minimum-body-width 80
       olivetti-recall-visual-line-mode-entry-state t)
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -366,8 +365,8 @@ For a general customization, the user can evaluate this:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(setq shr-max-width fill-column)
-</pre>
+<pre class="src src-emacs-lisp"><code>(setq shr-max-width fill-column)
+</code></pre>
 </div>
 
 <p>
@@ -377,8 +376,8 @@ can be made consistent with the rest of Emacs:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(setq shr-use-fonts nil)
-</pre>
+<pre class="src src-emacs-lisp"><code>(setq shr-use-fonts nil)
+</code></pre>
 </div>
 
 <p>
@@ -406,7 +405,7 @@ This is the relevant snippet from <code>logos.el</code>:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(defun logos-reveal-entry ()
+<pre class="src src-emacs-lisp"><code>(defun logos-reveal-entry ()
   "Reveal Org or Outline entry."
   (cond
    ((and (eq major-mode 'org-mode)
@@ -417,7 +416,7 @@ This is the relevant snippet from <code>logos.el</code>:
     (outline-show-entry))))
 
 (add-hook 'logos-page-motion-hook #'logos-reveal-entry)
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -427,7 +426,7 @@ one may override the definition of <code>logos-reveal-entry</code>:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">;; glue code to expand an Org/Outline heading
+<pre class="src src-emacs-lisp"><code>;; glue code to expand an Org/Outline heading
 (defun logos-reveal-entry ()
   "Reveal Org or Outline entry."
   (cond
@@ -437,7 +436,7 @@ one may override the definition of <code>logos-reveal-entry</code>:
    ((or (eq major-mode 'outline-mode)
         (bound-and-true-p outline-minor-mode))
     (outline-show-subtree))))
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
@@ -451,13 +450,13 @@ placement invoke the <code>recenter</code> function with a numeric argument.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">;; place point at the top when changing pages
+<pre class="src src-emacs-lisp"><code>;; place point at the top when changing pages
 (defun my-logos-recenter-top ()
   "Use `recenter' to reposition the view at the top."
   (recenter 0))
 
 (add-hook 'logos-page-motion-hook #'my-logos-recenter-top)
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -471,14 +470,14 @@ accordingly:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(defvar my-logos-no-recenter-top-modes
+<pre class="src src-emacs-lisp"><code>(defvar my-logos-no-recenter-top-modes
   '(emacs-lisp-mode lisp-interaction-mode))
 
 (defun my-logos-recenter-top ()
   "Use `recenter' to reposition the view at the top."
   (unless (memq major-mode my-logos-no-recenter-top-modes)
     (recenter 0)))
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -486,11 +485,11 @@ Or simply exclude all programming modes:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(defun my-logos-recenter-top ()
+<pre class="src src-emacs-lisp"><code>(defun my-logos-recenter-top ()
   "Use `recenter' to reposition the view at the top."
   (unless (derived-mode-p 'prog-mode)
     (recenter 0)))
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
@@ -511,8 +510,8 @@ Provided this:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(setq logos-outlines-are-pages t)
-</pre>
+<pre class="src src-emacs-lisp"><code>(setq logos-outlines-are-pages t)
+</code></pre>
 </div>
 
 <p>
@@ -524,10 +523,10 @@ as an outline, else the standard <code>^L</code>.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(setq logos-outline-regexp-alist
+<pre class="src src-emacs-lisp"><code>(setq logos-outline-regexp-alist
       `((emacs-lisp-mode . "^;;;+ ")
         (org-mode . "^\\*+ +")))
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -536,10 +535,10 @@ outline and the page delimiters:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(setq logos-outline-regexp-alist
+<pre class="src src-emacs-lisp"><code>(setq logos-outline-regexp-alist
       `((emacs-lisp-mode . ,(format "\\(^;;;+ \\|%s\\)" logos-page-delimiter))
         (org-mode . ,(format "\\(^\\*+ +\\|%s\\)" logos-page-delimiter))))
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -554,10 +553,10 @@ pattern).  Putting it all together:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(setq logos-outline-regexp-alist
+<pre class="src src-emacs-lisp"><code>(setq logos-outline-regexp-alist
       `((emacs-lisp-mode . ,(format "\\(^;;;+ \\|%s\\)" logos-page-delimiter))
         (org-mode . ,(format "\\(^\\*+ +\\|^-\\{5\\}$\\|%s\\)" logos-page-delimiter))))
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -570,10 +569,10 @@ end result can look like this:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(setq logos-outline-regexp-alist
+<pre class="src src-emacs-lisp"><code>(setq logos-outline-regexp-alist
       `((emacs-lisp-mode . ,(format "\\(^;;;+ \\|%s\\)" logos-page-delimiter))
         (org-mode . ,(format "\\(^\\*\\{1,3\\} +\\|^-\\{5\\}$\\|%s\\)" logos-page-delimiter))))
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
@@ -611,12 +610,12 @@ restores it when <code>logos-focus-mode</code> is disabled.  The
 </p>
 
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(defun my-logos-org-indent ()
+<pre class="src src-emacs-lisp"><code>(defun my-logos-org-indent ()
   (when logos-focus-mode
     (logos-set-mode-arg 'org-indent-mode -1)))
 
 (add-hook 'logos-focus-mode-hook #'my-logos-org-indent)
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
@@ -633,7 +632,7 @@ function does nothing. Otherwise it toggles the mode off/on when
 </p>
 
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(defun my-logos-hide-menu-bar ()
+<pre class="src src-emacs-lisp"><code>(defun my-logos-hide-menu-bar ()
   (when logos-focus-mode
     (logos-set-mode-arg 'menu-bar-mode -1)))
 
@@ -659,7 +658,7 @@ function does nothing. Otherwise it toggles the mode off/on when
     (logos-set-mode-arg 'tab-line-mode -1)))
 
 (add-hook 'logos-focus-mode-hook #'my-logos-hide-tab-line)
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
@@ -691,8 +690,8 @@ higher).
 </p>
 
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(add-hook 'modus-themes-after-load-theme-hook #'logos-update-fringe-in-buffers)
-</pre>
+<pre class="src src-emacs-lisp"><code>(add-hook 'modus-themes-after-load-theme-hook #'logos-update-fringe-in-buffers)
+</code></pre>
 </div>
 
 <p>
@@ -701,8 +700,8 @@ Emacs 29.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(add-hook 'enable-theme-functions #'logos-update-fringe-in-buffers)
-</pre>
+<pre class="src src-emacs-lisp"><code>(add-hook 'enable-theme-functions #'logos-update-fringe-in-buffers)
+</code></pre>
 </div>
 
 <p>
@@ -711,7 +710,7 @@ setup for such a hook can be configured thus:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(defvar after-enable-theme-hook nil
+<pre class="src src-emacs-lisp"><code>(defvar after-enable-theme-hook nil
   "Normal hook run after enabling a theme.")
 
 (defun run-after-enable-theme-hook (&amp;rest _args)
@@ -719,7 +718,7 @@ setup for such a hook can be configured thus:
   (run-hooks 'after-enable-theme-hook))
 
 (advice-add 'enable-theme :after #'run-after-enable-theme-hook)
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -727,8 +726,8 @@ Then use it like this:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(add-hook 'after-enable-theme-hook #'logos-update-fringe-in-buffers)
-</pre>
+<pre class="src src-emacs-lisp"><code>(add-hook 'after-enable-theme-hook #'logos-update-fringe-in-buffers)
+</code></pre>
 </div>
 </div>
 </div>
@@ -741,7 +740,7 @@ Logos is meant to be a collective effort.  Every bit of help matters.
 </p>
 
 <dl class="org-dl">
-<dt>Author/maintainer</dt><dd>Protesilaos Stavrou.</dd>
+<dt>Author/maintainer</dt><dd>Protesilaos.</dd>
 
 <dt>Contributions to code or the manual</dt><dd>Daniel Mendler, Edgar
 Vincent, Lucy McPhail, Omar Antolín Camarena, Philip Kaludercic,
