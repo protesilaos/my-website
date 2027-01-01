@@ -9,10 +9,10 @@ of my life.
 * * *
 
 It is that time of the year when I reconnect with family and friends
-from all parts of the world, including from the land down under, where
-women glow and men plunder. I talk to a lot of people from all walks
-of life. I prefer to listen and give others the space they need. I am
-engaged, will make comments, the occasional joke (or two, or a
+from all parts of the world, including from _the land down under,
+where women glow and men plunder_. I talk to a lot of people from all
+walks of life. I prefer to listen and give others the space they need.
+I am engaged, will make comments, the occasional joke (or two, or a
 hundred), and contribute with relevant insights. I write a lot and
 have much to say in my own videos. There is no need for me to be
 centre stage. Besides, everybody has something interesting to share
@@ -120,9 +120,9 @@ Hearing from others broadens my horizons. I was raised in a rural
 region without access to the Internet. TV failed to amuse me. My
 foreign influences were thus kept to a minimum. Yet my accent still
 sounds like a cross between an Australian real estate agent and a
-Manowar imitator on college campus. How does an Australian real estate
-agent sound? How am I supposed to know? I live in the mountains, after
-all.
+_Manowar_ imitator on college campus. How does an Australian real
+estate agent sound? How am I supposed to know? I live in the
+mountains, after all.
 
 Most Greeks cannot pronounce "Manchester", for example, or "cheating",
 which is a totally unrelated word. They say "MaTSIster" and "TSIting".
