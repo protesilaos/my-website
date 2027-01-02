@@ -11,3 +11,7 @@ This is the first episode of my sophisticated "AI" service. I answer
 ANY QUESTION live. Send me your question via email and I will cover
 it. No tricks; no gimmicks! Details on the announcement page:
 <https://protesilaos.com/codelog/2026-12-26-chatprot-ai-introduction/>.
+
+Backronyms (ChatPROT AI): Chat...Prot Realistically Obviates The...
+AI; Connect Human Agent To...PROT...Act Immediately; ChatPROT...All
+Inclusive.
